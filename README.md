@@ -1,26 +1,50 @@
-<p><a href="https://immrayyan.vercel.app">
-  <img src="assets/banner.png" alt="A designer's eye. An engineer's mind. Web apps, 3D websites and AI agents, designed and built end to end." width="100%">
-</a></p>
+<p><a href="https://immrayyan.vercel.app"><img src="assets/banner.svg" width="100%" alt="AI engineer and full stack developer. Beside the words, a map of 12,476 questions drawn by a neural network: English on the left, Roman Urdu on the right."></a></p>
 
-I'm Rayyan, a design engineer in Pakistan and Head Engineer at [Sanematic](https://sanematic.com). I design products in Figma, then build them: the interface, the back end, the AI inside and the 3D on top.
+<sub>The map is real. Each dot is a question my admissions assistant was trained or tested on, placed by its own neural network. Blue is English, orange is Roman Urdu.</sub>
+
+I'm Rayyan, an AI engineer and full stack developer in Pakistan, and Head Engineer at [Sanematic](https://sanematic.com). I train small language models, build agents and chatbots, and ship the web products they live in.
 
 [Portfolio](https://immrayyan.vercel.app) · [LinkedIn](https://www.linkedin.com/in/imrayyan/) · [Hire me on Fiverr](https://www.fiverr.com/rayyanalishah1) · [Email](mailto:rayyanalishahtor@gmail.com)
 
-## Selected work
+## Nooreen, an assistant with no outside model
+
+My final year project answers questions about a university in English and Roman Urdu, by chat, voice and WhatsApp. It calls no ChatGPT or other API. The models are PyTorch networks trained for this one job, and every fact comes from the university's own database.
+
+```mermaid
+flowchart LR
+  Q["Question<br/>typed or spoken"] --> I["Intent + language<br/>34 intents"]
+  I --> S["Structured answer<br/>SQL"]
+  S -->|no answer| R["Embedding search<br/>+ re-ranker"]
+  S --> G["Answer gate"]
+  R --> G
+  R -->|not confident| H["Admissions<br/>officer"]
+  G --> A["Reply"]
+```
+
+| Measured on questions it never trained on | Result |
+| --- | --- |
+| Intent, 34 classes, 629 questions | **97.6%** right |
+| Search finds the right section in its top 3 | **92.5%**, against 85.0% for keyword search |
+| Hands over to a person when the data has no answer | **20 of 20** |
+| Size | 26.8M parameters, runs on a CPU |
+
+PyTorch, FastAPI, MySQL, Whisper for speech, Next.js for the website. The code stays private until I have defended it, and I am happy to walk you through it.
+
+## Products
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://ilmhq.com"><img src="assets/ilmhq.jpg" alt="ilmHQ school management dashboard on a laptop"></a>
-      <br><b><a href="https://ilmhq.com">ilmHQ</a></b>
-      <br>School management platform for admins, teachers, students and accountants. I led the design and built the front end.
-      <br><sub>Next.js, TypeScript, Tailwind CSS, Firebase</sub>
-    </td>
-    <td width="50%" valign="top">
       <a href="https://qadriv2.vercel.app"><img src="assets/eyewear-store.jpg" alt="Online eyewear store home page on a monitor"></a>
       <br><b><a href="https://qadriv2.vercel.app">Eyewear store with live try-on</a></b>
-      <br>An online optician where you try 3D frames on through your camera, then order with your prescription.
-      <br><sub>Next.js, React Three Fiber, MediaPipe</sub>
+      <br>Face tracking in the browser puts 3D frames on you through your camera, then you order with your prescription.
+      <br><sub>MediaPipe, React Three Fiber, Next.js</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ilmhq.com"><img src="assets/ilmhq.jpg" alt="ilmHQ school management dashboard on a laptop"></a>
+      <br><b><a href="https://ilmhq.com">ilmHQ</a></b>
+      <br>School management platform with an AI assistant built in. I led the design and built the front end.
+      <br><sub>Next.js, TypeScript, Tailwind CSS, Firebase</sub>
     </td>
   </tr>
   <tr>
@@ -39,17 +63,19 @@ I'm Rayyan, a design engineer in Pakistan and Head Engineer at [Sanematic](https
   </tr>
 </table>
 
-Client code stays private, so the live sites are the best way to judge it.
+## Stack
+
+```yaml
+models:    PyTorch, embeddings, re-rankers, fine-tuning, Whisper, MediaPipe
+llms:      Claude, ChatGPT, Mistral, or any other API
+agents:    tool use, retrieval (RAG), guardrails, hand-over to a person
+backend:   Python, FastAPI, Node.js, PHP, MySQL, MongoDB, Firebase
+frontend:  TypeScript, React, Next.js, Tailwind CSS, Three.js
+design:    Figma
+```
 
 ## Code you can read
 
 - **[maren-50](https://github.com/RayyanAliShah/maren-50)**: a camera lens modelled in Three.js. Scrolling turns it, takes it apart and flies through the iris. No 3D files and no build step.
 - **[axiom-silicon](https://github.com/RayyanAliShah/axiom-silicon)**: landing page concept for an AI chip company, in React and Vite.
 - **[nonbeatable-website](https://github.com/RayyanAliShah/nonbeatable-website)**: creative studio site concept with smooth scrolling, in Next.js, Framer Motion and Lenis.
-
-## What I work with
-
-- **Front end:** React, Next.js, TypeScript, Tailwind CSS, Three.js, Framer Motion
-- **Back end:** Node.js, Python, FastAPI, PHP, MongoDB, MySQL, Firebase
-- **AI:** agents, chatbots and custom models with Claude, ChatGPT, Mistral or any other API
-- **Design:** Figma, from first wireframe to clickable prototype
