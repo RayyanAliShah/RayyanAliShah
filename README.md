@@ -10,16 +10,7 @@ I'm Rayyan, an AI engineer and full stack developer in Pakistan, and Head Engine
 
 My final year project answers questions about a university in English and Roman Urdu, by chat, voice and WhatsApp. It calls no ChatGPT or other API. The models are PyTorch networks trained for this one job, and every fact comes from the university's own database.
 
-```mermaid
-flowchart LR
-  Q["Question<br/>typed or spoken"] --> I["Intent + language<br/>34 intents"]
-  I --> S["Structured answer<br/>SQL"]
-  S -->|no answer| R["Embedding search<br/>+ re-ranker"]
-  S --> G["Answer gate"]
-  R --> G
-  R -->|not confident| H["Admissions<br/>officer"]
-  G --> A["Reply"]
-```
+<img src="assets/pipeline.svg" width="100%" alt="How a question is answered: an intent model reads it, the database supplies the facts, and a gate checks every reply. With no database answer, an embedding search and re-ranker look through the website. When that is not sure, an admissions officer takes over.">
 
 | Measured on questions it never trained on | Result |
 | --- | --- |
