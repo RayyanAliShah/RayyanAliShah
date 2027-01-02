@@ -6,9 +6,13 @@ I'm Rayyan, an AI engineer and full stack developer in Pakistan, and Head Engine
 
 [Portfolio](https://immrayyan.vercel.app) · [LinkedIn](https://www.linkedin.com/in/imrayyan/) · [Hire me on Fiverr](https://www.fiverr.com/rayyanalishah1) · [Email](mailto:rayyanalishahtor@gmail.com)
 
-## Nooreen, an assistant with no outside model
+## Nooreen, an assistant with no outside API
 
-My final year project answers questions about a university in English and Roman Urdu, by chat, voice and WhatsApp. It calls no ChatGPT or other API. The models are PyTorch networks trained for this one job, and every fact comes from the university's own database.
+<a href="https://rayyanalishah.github.io/nooreen/"><img src="assets/nooreen.webp" width="100%" alt="Moving preview of the Nooreen film: a fee answered on a phone at night, the map of questions, the admin panel and its towers of questions, and the desk with every screen"></a>
+
+**[Watch the film](https://rayyanalishah.github.io/nooreen/)** (81 seconds, with sound) · [How she works](https://github.com/RayyanAliShah/nooreen)
+
+My final year project answers questions about a university in English and Roman Urdu, by chat, voice and WhatsApp. It calls no ChatGPT or other API. I built its neural networks from scratch in PyTorch for this one job, and every fact comes from the university's own database. In the newest version an open-source language model on the same computer can help with loosely worded questions, using only that data.
 
 <img src="assets/pipeline.svg" width="100%" alt="How a question is answered: an intent model reads it, the database supplies the facts, and a gate checks every reply. With no database answer, an embedding search and re-ranker look through the website. When that is not sure, an admissions officer takes over.">
 
@@ -17,7 +21,7 @@ My final year project answers questions about a university in English and Roman 
 | Intent, 34 classes, 629 questions | **97.6%** right |
 | Search finds the right section in its top 3 | **92.5%**, against 85.0% for keyword search |
 | Hands over to a person when the data has no answer | **20 of 20** |
-| Size | 26.8M parameters, runs on a CPU |
+| Training the intent model | about 6 minutes on a CPU |
 
 PyTorch, FastAPI, MySQL, Whisper for speech, Next.js for the website. The code stays private until I have defended it, and I am happy to walk you through it.
 
